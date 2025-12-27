@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Market Pro</title>
+
+<!-- ================= ICON ================= -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* =====================================================================================
+   RESET & BASE
+===================================================================================== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:#F3F4F6;
+  color:#111827;
+}
+.hidden{display:none}
+
+/* =====================================================================================
+   HEADER
+===================================================================================== */
+header{
+  background:linear-gradient(135deg,#1E40AF,#2563EB);
+  color:#fff;
+}
+.header{
+  max-width:1200px;
+  margin:auto;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.logo{
+  font-size:22px;
+  font-weight:900;
+}
+.search{
+  flex:1;
+}
+.search input{
+  width:100%;
+  padding:12px 16px;
+  border-radius:12px;
+  border:none;
+  outline:none;
+}
+.admin-btn{
+  background:#10B981;
+  padding:10px 18px;
+  border-radius:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* =====================================================================================
+   HERO
+===================================================================================== */
+.hero{
+  background:#fff;
+  padding:50px 20px;
+  text-align:center;
+}
+.hero h1{
+  font-size:2.4rem;
+  margin-bottom:10px;
+}
+.hero p{
+  color:#6B7280;
+  max-width:600px;
+  margin:auto;
+}
+
+/* =====================================================================================
+   GRID
+===================================================================================== */
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:30px 20px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:24px;
+}
+
+/* =====================================================================================
+   CARD
+===================================================================================== */
+.card{
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 14px 40px rgba(0,0,0,.08);
+  cursor:pointer;
+  transition:.25s;
+  position:relative;
+}
+.card:hover{
+  transform:translateY(-6px);
+}
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.info{
+  padding:16px;
+}
+.badge{
+  position:absolute;
+  top:14px;
+  left:14px;
+  background:#EF4444;
+  color:#fff;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:800;
+}
+.price-old{
+  text-decoration:line-through;
+  color:#9CA3AF;
+  font-size:14px;
+}
+.price-new{
+  font-size:20px;
+  font-weight:900;
+  color:#2563EB;
+}
+
+/* =====================================================================================
+   MODAL
+===================================================================================== */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+.modal-box{
+  background:#fff;
+  width:92%;
+  max-width:760px;
+  padding:28px;
+  border-radius:20px;
+}
+.close{
+  float:right;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* =====================================================================================
+   BUTTON
+===================================================================================== */
+.btn{
+  background:#10B981;
+  color:#fff;
+  padding:14px 22px;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+/* =====================================================================================
+   ADMIN
+===================================================================================== */
+.admin{
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  max-width:1000px;
+  margin:40px auto;
+}
+.admin input,textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:10px;
+  border-radius:12px;
+  border:1px solid #D1D5DB;
+}
+.table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+}
+.table th,.table td{
+  border:1px solid #E5E7EB;
+  padding:10px;
+}
+.table th{
+  background:#F9FAFB;
+}
+
+/* =====================================================================================
+   FOOTER
+===================================================================================== */
+footer{
+  background:#111827;
+  color:#fff;
+  text-align:center;
+  padding:30px;
+  margin-top:60px;
+}
+
+/* =====================================================================================
+   RESPONSIVE
+===================================================================================== */
+@media(max-width:768px){
+  .hero h1{font-size:1.8rem}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================================================
+   HEADER
+===================================================================================== -->
+<header>
+<div class="header">
+<div class="logo">DIGITAL MARKET PRO</div>
+<div class="search">
+<input id="search" placeholder="Cari produk digital...">
+</div>
+<div class="admin-btn" onclick="toggleAdmin()">Admin</div>
+</div>
+</header>
+
+<section class="hero">
+<h1>Marketplace Produk Digital Premium</h1>
+<p>Produk digital berkualitas tinggi, siap pakai, harga terbaik.</p>
+</section>
+
+<!-- =====================================================================================
+   SHOP
+===================================================================================== -->
+<section id="shop">
+<div class="container">
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<!-- =====================================================================================
+   ADMIN PANEL
+===================================================================================== -->
+<section id="admin" class="hidden">
+<div class="admin">
+
+<h2>Admin Panel</h2>
+
+<div id="loginBox">
+<input type="password" id="adminPass" placeholder="Password admin">
+<button class="btn" onclick="login()">Login</button>
+</div>
+
+<div id="adminContent" class="hidden">
+
+<h3 id="formTitle">Tambah Produk</h3>
+<input id="pName" placeholder="Nama produk">
+<textarea id="pDesc" placeholder="Deskripsi produk"></textarea>
+<input id="pPrice" type="number" placeholder="Harga asli">
+<input id="pDiscount" type="number" placeholder="Diskon (%)">
+<input type="file" id="pImg" accept="image/png,image/jpeg">
+
+<button class="btn" onclick="saveProduct()">Simpan Produk</button>
+
+<table class="table">
+<thead>
+<tr>
+<th>Produk</th>
+<th>Harga</th>
+<th>Diskon</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="adminList"></tbody>
+</table>
+
+</div>
+</div>
+</section>
+
+<!-- =====================================================================================
+   MODAL DETAIL
+===================================================================================== -->
+<div class="modal" id="modal">
+<div class="modal-box">
+<span class="close" onclick="closeModal()">×</span>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<footer>
+<p>WhatsApp: <a href="https://wa.me/6289669736515" style="color:#22C55E">089669736515</a></p>
+<p>© 2024 Digital Market Pro</p>
+</footer>
+
+<script>
+/* =====================================================================================
+   LOCAL STORAGE SYSTEM
+===================================================================================== */
+const KEY="DM_PRODUCTS_V3";
+const ADMIN_PASS="agus12345678910";
+let editIndex=null;
+
+if(!localStorage.getItem(KEY)){
+  localStorage.setItem(KEY,JSON.stringify([]));
+}
+
+function getProducts(){
+  return JSON.parse(localStorage.getItem(KEY));
+}
+function saveProducts(data){
+  localStorage.setItem(KEY,JSON.stringify(data));
+}
+
+/* =====================================================================================
+   RENDER SHOP
+===================================================================================== */
+function render(){
+  const q=search.value.toLowerCase();
+  grid.innerHTML="";
+  getProducts()
+    .filter(p=>p.name.toLowerCase().includes(q))
+    .forEach((p)=>{
+      grid.innerHTML+=`
+      <div class="card" onclick='openModal(${JSON.stringify(p)})'>
+        ${p.discount>0?`<div class="badge">-${p.discount}%</div>`:""}
+        <img src="${p.image.data}">
+        <div class="info">
+          <h4>${p.name}</h4>
+          ${p.discount>0?`
+            <div class="price-old">Rp ${p.price.toLocaleString()}</div>
+            <div class="price-new">Rp ${p.finalPrice.toLocaleString()}</div>
+          `:`<div class="price-new">Rp ${p.price.toLocaleString()}</div>`}
+        </div>
+      </div>`;
+    });
+}
+search.oninput=render;
+
+/* =====================================================================================
+   MODAL DETAIL
+===================================================================================== */
+function openModal(p){
+  modal.style.display="flex";
+  modalBody.innerHTML=`
+    <h2>${p.name}</h2>
+    <img src="${p.image.data}" style="width:100%;margin:15px 0;border-radius:14px">
+    <p>${p.desc}</p>
+    ${p.discount>0?`
+      <p class="price-old">Rp ${p.price.toLocaleString()}</p>
+      <h3 class="price-new">Rp ${p.finalPrice.toLocaleString()}</h3>
+    `:`<h3 class="price-new">Rp ${p.price.toLocaleString()}</h3>`}
+    <button class="btn" onclick="buy('${p.name}',${p.finalPrice||p.price})">
+      <i class="fab fa-whatsapp"></i> Beli via WhatsApp
+    </button>
+  `;
+}
+function closeModal(){modal.style.display="none"}
+
+function buy(name,price){
+  const msg=encodeURIComponent(
+    `Halo, saya ingin membeli ${name} dengan harga Rp ${price.toLocaleString()}`
+  );
+  window.open(`https://wa.me/6289669736515?text=${msg}`);
+}
+
+/* =====================================================================================
+   ADMIN
+===================================================================================== */
+function toggleAdmin(){
+  shop.classList.toggle("hidden");
+  admin.classList.toggle("hidden");
+}
+
+function login(){
+  if(adminPass.value===ADMIN_PASS){
+    loginBox.classList.add("hidden");
+    adminContent.classList.remove("hidden");
+    renderAdmin();
+  }else alert("Password salah");
+}
+
+/* ================= ADD / EDIT ================= */
+function saveProduct(){
+  const products=getProducts();
+  const price=Number(pPrice.value);
+  const discount=Number(pDiscount.value)||0;
+  const finalPrice=Math.round(price-(price*discount/100));
+
+  if(editIndex!==null){
+    products[editIndex].name=pName.value;
+    products[editIndex].desc=pDesc.value;
+    products[editIndex].price=price;
+    products[editIndex].discount=discount;
+    products[editIndex].finalPrice=finalPrice;
+    editIndex=null;
+  }else{
+    const file=pImg.files[0];
+    if(!file)return alert("Upload gambar");
+    const reader=new FileReader();
+    reader.onload=()=>{
+      products.push({
+        id:Date.now(),
+        name:pName.value,
+        desc:pDesc.value,
+        price,
+        discount,
+        finalPrice,
+        image:{name:file.name,type:file.type,data:reader.result}
+      });
+      saveProducts(products);
+      resetForm();
+      render();
+      renderAdmin();
+    };
+    reader.readAsDataURL(file);
+    return;
+  }
+
+  saveProducts(products);
+  resetForm();
+  render();
+  renderAdmin();
+}
+
+function resetForm(){
+  pName.value="";
+  pDesc.value="";
+  pPrice.value="";
+  pDiscount.value="";
+  pImg.value="";
+  formTitle.innerText="Tambah Produk";
+}
+
+/* ================= ADMIN TABLE ================= */
+function renderAdmin(){
+  adminList.innerHTML="";
+  getProducts().forEach((p,i)=>{
+    adminList.innerHTML+=`
+    <tr>
+      <td>${p.name}</td>
+      <td>Rp ${p.price.toLocaleString()}</td>
+      <td>${p.discount}%</td>
+      <td>
+        <button onclick="editProduct(${i})">Edit</button>
+        <button onclick="del(${i})">Hapus</button>
+      </td>
+    </tr>`;
+  });
+}
+
+function editProduct(i){
+  const p=getProducts()[i];
+  editIndex=i;
+  pName.value=p.name;
+  pDesc.value=p.desc;
+  pPrice.value=p.price;
+  pDiscount.value=p.discount;
+  formTitle.innerText="Edit Produk";
+}
+
+function del(i){
+  const data=getProducts();
+  if(!confirm("Hapus produk ini?"))return;
+  data.splice(i,1);
+  saveProducts(data);
+  render();
+  renderAdmin();
+}
+
+render();
+</script>
+
+</body>
+</html>
